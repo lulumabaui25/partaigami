@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Participation | PARTAI GAMI — Garda Migran Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Marquee Atas -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>SISTEM PARTISIPASI DIGITAL PARTAI GAMI • SUARA MIGRAN SUARA KEADILAN</span><span class="dot">●</span>
+      <span>HUMANISME PEKERJA PANCASILA</span><span class="dot">●</span>
+      <span>BERANGKAT AMAN, PULANG SEJAHTERA</span><span class="dot">●</span>
+      <span>#GAMIJAGAKAMUDIMANAPUN</span><span class="dot">●</span>
+      <span>SISTEM PARTISIPASI DIGITAL PARTAI GAMI • SUARA MIGRAN SUARA KEADILAN</span><span class="dot">●</span>
+      <span>HUMANISME PEKERJA PANCASILA</span><span class="dot">●</span>
+      <span>BERANGKAT AMAN, PULANG SEJAHTERA</span><span class="dot">●</span>
+      <span>#GAMIJAGAKAMUDIMANAPUN</span><span class="dot">●</span>
+    </div>
+  </div>
+
+  <!-- Navigasi 6 Halaman -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="logo.jpg" alt="Logo Partai GAMI">
+      <div class="brand-text">
+        <strong>PARTAI GAMI</strong>
+        <small>Garda Migran Indonesia</small>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="leadership.html">Leadership & Membership</a></li>
+      <li><a href="agenda.html">Political Agenda</a></li>
+      <li><a href="participation.html" class="active">Digital Participation</a></li>
+      <li><a href="news.html">News & Activities</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Halaman -->
+  <section class="about-hero-strip">
+    <div class="about-banner-box">
+      <span class="pill-dark">DIGITAL PARTICIPATION • TATA KELOLA GAMI</span>
+      <h1>Partisipasi Digital & <span>Suara Migran</span></h1>
+      <p>Ruang partisipasi terbuka berbasis <strong>Humanisme Pekerja Pancasila</strong>: crowdsourcing kebijakan (auto-quorum & filter anti-TPPO), petisi solidaritas darurat, e-vote dengan receipt hash, serta perlindungan privasi.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Status Bar Peran & Privacy Shield -->
+    <div class="gov-topbar">
+      <div class="gov-meta-badges">
+        <span class="gov-pill">Peran: <strong>Publik / Simpatisan</strong></span>
+        <span class="gov-pill">Pseudonim: <strong id="activePseudonimLabel">PUB-GAMI-8841</strong></span>
+        <span class="gov-pill">Privacy Shield: <strong id="privacyStatusLabel">AKTIF (Pseudonimisasi)</strong></span>
+      </div>
+      <button type="button" class="btn-privacy-toggle" id="togglePrivacyBtn">🛡️ Toggle Privacy Shield</button>
+    </div>
+
+    <!-- Navigasi Modul Interaktif -->
+    <div class="gov-module-tabs" role="tablist" aria-label="Modul Partisipasi Digital">
+      <button type="button" class="gov-tab-btn active" data-panel="panel-crowd">01. Crowdsourcing Kebijakan</button>
+      <button type="button" class="gov-tab-btn" data-panel="panel-petisi">02. Social Movement (Petisi)</button>
+      <button type="button" class="gov-tab-btn" data-panel="panel-evote">03. Voting Digital (E-Vote)</button>
+      <button type="button" class="gov-tab-btn" data-panel="panel-audit">04. Audit Log Transparansi</button>
+    </div>
+
+    <!-- =====================================================
+         MODUL 1: CROWDSOURCING KEBIJAKAN
+         ===================================================== -->
+    <section id="panel-crowd" class="gov-panel active">
+      <div class="participation-layout">
+
+        <!-- Kiri: Daftar Usulan Kebijakan -->
+        <div>
+          <div class="sec-head" style="margin-bottom: 1rem;">
+            <span class="sec-badge">Ruang Aspirasi Publik</span>
+            <h2 class="sec-title" style="font-size: 1.7rem;">Usulan <span>Kebijakan PMI</span></h2>
+          </div>
+          <div id="proposalsContainer" class="proposal-cards-stack"></div>
+        </div>
+
+        <!-- Kanan: Form Ajukan Usulan Baru + Filter Anti-TPPO -->
+        <div class="form-box">
+          <span class="pill-red">AJUKAN USULAN KEBIJAKAN</span>
+          <h3 style="margin-top: 0.7rem;">Buat Draf Usulan Baru</h3>
+          <p class="form-sub">Usulan otomatis diperiksa filter anti-TPPO (UU No. 21/2007) &amp; dikirim ke Formspree. Mencapai <strong>50 dukungan</strong> akan mengesahkan usulan otomatis.</p>
+
+          <form id="proposalSubmitForm" action="https://formspree.io/f/mbgobyan" method="POST">
+            <div class="form-group">
+              <label for="usulJudul">Judul Usulan Kebijakan PMI *</label>
+              <input type="text" id="usulJudul" name="judul_usulan" placeholder="Contoh: Layanan Konsultasi Hukum Gratis Keluarga PMI" required>
+            </div>
+
+            <div class="form-group">
+              <label for="usulHukum">Rujukan Hukum *</label>
+              <input type="text" id="usulHukum" name="dasar_hukum" value="UU No. 18/2017 & UUD 1945" required>
+            </div>
+
+            <div class="form-group">
+              <label for="usulCatatan">Ringkasan Argumen / Bukti Pendukung</label>
+              <textarea id="usulCatatan" name="ringkasan_usulan" rows="3" placeholder="Tuliskan latar belakang atau data pendukung usulan..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit-gami">Terbitkan Usulan Kebijakan</button>
+          </form>
+
+          <div id="crowdFeedbackBox" class="kta-status-msg" style="margin-top: 1rem;"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODUL 2: SOCIAL MOVEMENT (GARDA SOLIDARITAS DARURAT)
+         ===================================================== -->
+    <section id="panel-petisi" class="gov-panel">
+      <div class="form-box">
+        <span class="pill-red">GARDA SOLIDARITAS DARURAT</span>
+        <h2 style="font-family: 'Archivo Black', sans-serif; font-size: 1.5rem; margin-top: 0.7rem;" id="petisiJudulText"></h2>
+        <p class="form-sub" style="margin-top: 0.5rem;">Target Desakan: <strong id="petisiTargetText"></strong></p>
+
+        <div class="gov-meta-badges" style="margin-bottom: 1.2rem;">
+          <span class="gov-pill" style="background: var(--ink);">Total Tanda Tangan Sah: <strong id="petisiCountText">1284</strong></span>
+        </div>
+
+        <form id="petisiSignForm" action="https://formspree.io/f/mbgobyan" method="POST">
+          <div class="form-group">
+            <label for="petisiAnonMode">Mode Identitas Penandatangan</label>
+            <select id="petisiAnonMode" name="mode_identitas">
+              <option value="anon">Anonim / Pseudonim Terlindungi (Rekomendasi)</option>
+              <option value="open">Tampilkan Nama (Rina Marlina - Publik / Simpatisan)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="petisiPesan">Pesan Solidaritas (Opsional)</label>
+            <input type="text" id="petisiPesan" name="pesan_solidaritas" placeholder="Contoh: Kawal notifikasi konsuler & hak hukum PMI!">
+          </div>
+          <button type="submit" class="btn-submit-gami">Tandatangani Petisi Solidaritas</button>
+        </form>
+
+        <div id="petisiFeedbackBox" class="kta-status-msg" style="margin-top: 1rem;"></div>
+
+        <div class="saved-members-box" style="margin-top: 1.4rem;">
+          <div class="saved-members-top">
+            <h4>Penandatangan Terbaru</h4>
+          </div>
+          <ul id="petisiSignerList" class="saved-member-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODUL 3: VOTING DIGITAL (E-VOTE SUARA MIGRAN)
+         ===================================================== -->
+    <section id="panel-evote" class="gov-panel">
+      <div class="participation-layout">
+        <div class="form-box">
+          <span class="pill-red">E-VOTE SUARA MIGRAN</span>
+          <h3 style="margin-top: 0.7rem;">Pemilihan Prioritas Kebijakan</h3>
+          <p class="form-sub">Prinsip <em>One Person, One Vote</em> &amp; <em>Ballot Secrecy</em>. Setiap suara sah menghasilkan <strong>Receipt Hash</strong> untuk verifikasi E2E-V.</p>
+
+          <div id="evoteOptionsList"></div>
+
+          <form id="evoteSubmitForm" action="https://formspree.io/f/mbgobyan" method="POST">
+            <div class="form-group">
+              <label for="evoteChoice">Pilih Prioritas (1–3) *</label>
+              <select id="evoteChoice" name="pilihan_evote" required>
+                <option value="1">Prioritas 1: Pengawalan Revisi UU No. 18/2017 & Nol Biaya Penempatan</option>
+                <option value="2">Prioritas 2: Satgas Bantuan Hukum & Penerjemah Tersumpah (Pasal 14 ICCPR)</option>
+                <option value="3">Prioritas 3: Dana Reintegrasi Purna-PMI & Perlindungan Perempuan (CEDAW)</option>
+              </select>
+            </div>
+            <button type="submit" class="btn-submit-gami" id="btnCastVote">Kirim Surat Suara Terenkripsi</button>
+          </form>
+
+          <div id="evoteFeedbackBox" class="kta-status-msg" style="margin-top: 1rem;"></div>
+        </div>
+
+        <aside class="kta-preview-panel">
+          <span class="pill-red">VERIFIKASI E2E-V</span>
+          <h3 style="font-family: 'Archivo Black', sans-serif; margin-top: 0.7rem; font-size: 1.25rem;">CEK RECEIPT HASH</h3>
+          <p style="font-size: 0.85rem; color: #d1d5db; margin-top: 0.25rem;">Verifikasi bahwa kode tanda terima suaramu tercatat sah di papan buletin (tanpa membuka identitas pemilih).</p>
+
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="verifyReceiptInput" style="color: var(--cream);">Kode Receipt Hash</label>
+            <input type="text" id="verifyReceiptInput" placeholder="Contoh: GAMI-A1B2C3D4E5">
+          </div>
+          <button type="button" class="btn-privacy-toggle" id="verifyReceiptBtn" style="width: 100%;">Verifikasi Receipt Hash</button>
+
+          <div id="receiptVerifyResult" class="kta-status-msg" style="margin-top: 1rem;"></div>
+
+          <div class="saved-members-box" style="margin-top: 1.2rem;">
+            <div class="saved-members-top">
+              <h4>Papan Buletin Suara Sah (<span id="bulletinCount">0</span>)</h4>
+            </div>
+            <ul id="bulletinList" class="saved-member-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MODUL 4: AUDIT LOG TRANSPARANSI PUBLIK
+         ===================================================== -->
+    <section id="panel-audit" class="gov-panel">
+      <div class="sec-head" style="margin-bottom: 1rem;">
+        <span class="sec-badge">Immutable Hash Chain</span>
+        <h2 class="sec-title" style="font-size: 1.7rem;">Buku Besar <span>Audit Transparansi</span></h2>
+      </div>
+      <div id="auditLogContainer" class="audit-log-box"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="gami-footer">
+    <p><strong>PARTAI GAMI (Garda Migran Indonesia)</strong> — “Suara Migran Suara Keadilan”</p>
+    <p class="sub-foot">Berangkat Aman, Pulang Sejahtera • #GAMIJagaKamuDiManaPun • @partaigami</p>
+  </footer>
+
+  <script>
+    const FORMSPREE_URL = 'https://formspree.io/f/mbgobyan';
+    const STORAGE_KEY = 'gami_participation_state_v2';
+
+    const KATA_TERLARANG_TPPO = [
+      'non-prosedural',
+      'tanpa paspor',
+      'calo',
+      'ilegal',
+      'jual ginjal',
+      'dokumen palsu'
+    ];
+
+    const defaultProposals = [
+      {
+        id: 'USUL-01',
+        judul: 'Sanksi Pencabutan Izin Otomatis P3MI Penahan Paspor (130 Aduan BP2MI 2022-2024)',
+        dasar_hukum: 'Pasal 6 & Pasal 71 UU No. 18/2017',
+        pelapor_pseudonim: 'PUB-GAMI-8841',
+        pelapor_asli: 'Rina Marlina (NIK: 3578124509950003)',
+        dukungan: 49,
+        quorum: 50,
+        jumlah_laporan: 0,
+        status: 'Penggalangan Dukungan',
+        alasan_moderasi: null,
+        banding_diajukan: false,
+        showRevisions: false,
+        riwayat_revisi: [
+          'v1.0 - Draf diajukan oleh PUB-GAMI-8841',
+          'v1.1 - Tautan rujukan 130 aduan penahanan dokumen BP2MI 2022-2024 ditambahkan'
+        ]
+      },
+      {
+        id: 'USUL-02',
+        judul: 'Kontrak Kerja Digital Dwi-Bahasa Anti-Penipuan Jabatan (54 Aduan BP2MI 2024)',
+        dasar_hukum: 'Pasal 67 UU No. 18/2017 & UU No. 21/2007 (TPPO)',
+        pelapor_pseudonim: 'PUB-GAMI-3021',
+        pelapor_asli: 'Siti Aminah (NIK: 3210045208920001)',
+        dukungan: 38,
+        quorum: 50,
+        jumlah_laporan: 0,
+        status: 'Penggalangan Dukungan',
+        alasan_moderasi: null,
+        banding_diajukan: false,
+        showRevisions: false,
+        riwayat_revisi: ['v1.0 - Draf diajukan oleh PUB-GAMI-3021']
+      },
+      {
+        id: 'USUL-03',
+        judul: 'Tawaran Pemberangkatan Jalur Non-Prosedural Cepat Tanpa Paspor',
+        dasar_hukum: 'Indikasi Pelanggaran Pasal 2 & Pasal 4 UU No. 21/2007 (TPPO)',
+        pelapor_pseudonim: 'PUB-ANON-1102',
+        pelapor_asli: 'Akun Sponsor Tidak Terdaftar',
+        dukungan: 7,
+        quorum: 50,
+        jumlah_laporan: 3,
+        status: 'Penggalangan Dukungan',
+        alasan_moderasi: 'Catatan: Terdeteksi kata kunci TPPO (tetap terbuka untuk dukungan simulasi)',
+        banding_diajukan: false,
+        showRevisions: false,
+        riwayat_revisi: [
+          'v1.0 - Konten masuk sistem',
+          'v1.1 - Ditandai catatan filter TPPO & dibuka untuk dukungan publik'
+        ]
+      }
+    ];
+
+    const defaultPetisi = {
+      judul: 'Petisi Darurat: Protokol Notifikasi Konsuler Wajib (Konvensi Wina 1963) & Perlindungan PMI Terancam Hukuman Mati',
+      target: 'Kemenlu RI, Kemnaker RI, BP2MI, dan DPR RI',
+      jumlah_ttd: 1284,
+      penandatangan_publik: [
+        'PUB-ANON-4410 (Anonim - Perlindungan Sektor Domestik)',
+        'Rina Marlina (Publik / Simpatisan)',
+        'PUB-ANON-7721 (Anonim - Perlindungan Sektor Domestik)'
+      ]
+    };
+
+    const defaultEvoteOpsi = {
+      '1': { nama: 'Prioritas 1: Pengawalan Revisi UU No. 18/2017 & Nol Biaya Penempatan', suara: 64 },
+      '2': { nama: 'Prioritas 2: Satgas Bantuan Hukum & Penerjemah Tersumpah (Pasal 14 ICCPR)', suara: 51 },
+      '3': { nama: 'Prioritas 3: Dana Reintegrasi Purna-PMI & Perlindungan Perempuan (CEDAW)', suara: 33 }
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    const saved = loadSavedState();
+
+    const state = {
+      privacyShield: saved ? saved.privacyShield : true,
+      userData: {
+        nama: 'Rina Marlina',
+        nik: '3578124509950003',
+        pseudonim: 'PUB-GAMI-8841'
+      },
+      proposals: saved?.proposals || structuredClone(defaultProposals),
+      petisi: saved?.petisi || structuredClone(defaultPetisi),
+      evoteOpsi: saved?.evoteOpsi || structuredClone(defaultEvoteOpsi),
+      kotakSuaraTerenkripsi: saved?.kotakSuaraTerenkripsi || [],
+      auditLogs: saved?.auditLogs || []
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            privacyShield: state.privacyShield,
+            proposals: state.proposals,
+            petisi: state.petisi,
+            evoteOpsi: state.evoteOpsi,
+            kotakSuaraTerenkripsi: state.kotakSuaraTerenkripsi,
+            auditLogs: state.auditLogs
+          })
+        );
+      } catch (_) {}
+    }
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0').toUpperCase();
+    }
+
+    function catatAudit(pesan) {
+      const waktu = new Date().toLocaleTimeString('id-ID');
+      const prevHash = state.auditLogs.length ? state.auditLogs[state.auditLogs.length - 1].hash.slice(0, 8) : 'GENESIS0';
+      const hash = simpleHash(`${waktu}|${pesan}|${prevHash}`) + simpleHash(`${pesan}|${state.auditLogs.length}`);
+      state.auditLogs.push({ waktu, pesan, hash: hash.slice(0, 16) });
+      saveState();
+    }
+
+    async function kirimKeFormspree(payload) {
+      try {
+        await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      } catch (_) {}
+    }
+
+    function tampilkanIdentitas(u) {
+      return state.privacyShield ? `${u.pelapor_pseudonim} [Terenkripsi]` : u.pelapor_asli;
+    }
+
+    function renderHeaderPrivacy() {
+      document.getElementById('privacyStatusLabel').textContent = state.privacyShield
+        ? 'AKTIF (Pseudonimisasi)'
+        : 'NONAKTIF (Identitas Terbuka)';
+      document.getElementById('activePseudonimLabel').textContent = state.privacyShield
+        ? state.userData.pseudonim
+        : state.userData.nama;
+    }
+
+    function renderProposals() {
+      const container = document.getElementById('proposalsContainer');
+      container.innerHTML = '';
+
+      state.proposals.forEach((u) => {
+        const persen = Math.min(100, Math.round((u.dukungan / u.quorum) * 100));
+        const isSuspended = u.status.startsWith('Ditangguhkan');
+        const isApproved = u.status.startsWith('DISAHKAN');
+
+        const card = document.createElement('article');
+        card.className = `proposal-item-card ${isSuspended ? 'suspended-card' : ''} ${isApproved ? 'approved-card' : ''}`;
+
+        const badgeClass = isSuspended ? 'suspended' : (isApproved ? 'approved' : '');
+
+        card.innerHTML = `
+          <div class="proposal-head-row">
+            <span class="proposal-id-badge">${u.id} • ${u.dasar_hukum}</span>
+            <span class="proposal-status-badge ${badgeClass}">${u.status}</span>
+          </div>
+          <h3 class="proposal-title">${u.judul}</h3>
+          <p class="proposal-meta-line">
+            Pengusul: <strong>${tampilkanIdentitas(u)}</strong> • Laporan Komunitas: <strong>${u.jumlah_laporan}/3</strong>
+            ${u.alasan_moderasi ? ` • Catatan: <em>${u.alasan_moderasi}</em>` : ''}
+            ${u.banding_diajukan ? ' • <strong>[Banding Publik Diajukan]</strong>' : ''}
+          </p>
+          <div class="quorum-bar-wrap">
+            <div class="quorum-bar-label">
+              <span>Dukungan Publik (Quorum ${u.quorum})</span>
+              <span>${u.dukungan}/${u.quorum} (${persen}%)</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${persen}%;"></div>
+            </div>
+          </div>
+          <div class="proposal-actions-row">
+            <button type="button" class="btn-gov-action primary" data-action="support" data-id="${u.id}">
+              + Dukung Usulan
+            </button>
+            <button type="button" class="btn-gov-action" data-action="flag" data-id="${u.id}">
+              🚩 Laporkan (Flag)
+            </button>
+            ${!u.banding_diajukan ? `<button type="button" class="btn-gov-action" data-action="appeal" data-id="${u.id}">⚖️ Ajukan Banding</button>` : ''}
+            <button type="button" class="btn-gov-action" data-action="history" data-id="${u.id}">
+              📜 Riwayat Revisi (${u.riwayat_revisi.length})
+            </button>
+          </div>
+          ${u.showRevisions ? `
+            <div class="revision-box">
+              <strong>Riwayat Revisi Naskah:</strong>
+              <ul>${u.riwayat_revisi.map((r) => `<li>${r}</li>`).join('')}</ul>
+            </div>
+          ` : ''}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function renderPetisi() {
+      document.getElementById('petisiJudulText').textContent = state.petisi.judul;
+      document.getElementById('petisiTargetText').textContent = state.petisi.target;
+      document.getElementById('petisiCountText').textContent = state.petisi.jumlah_ttd;
+
+      const listEl = document.getElementById('petisiSignerList');
+      listEl.innerHTML = '';
+      state.petisi.penandatangan_publik.slice().reverse().slice(0, 6).forEach((s) => {
+        const li = document.createElement('li');
+        li.className = 'saved-member-item';
+        li.innerHTML = `<strong>${s}</strong>`;
+        listEl.appendChild(li);
+      });
+    }
+
+    function renderEvote() {
+      const wrap = document.getElementById('evoteOptionsList');
+      wrap.innerHTML = '';
+      const total = Object.values(state.evoteOpsi).reduce((acc, o) => acc + o.suara, 0);
+
+      Object.entries(state.evoteOpsi).forEach(([key, opt]) => {
+        const pct = total ? ((opt.suara / total) * 100).toFixed(1) : '0.0';
+        const div = document.createElement('div');
+        div.className = 'evote-option-card';
+        div.innerHTML = `
+          <div class="quorum-bar-label">
+            <span>${opt.nama}</span>
+            <span>${opt.suara} suara (${pct}%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%;"></div>
+          </div>
+        `;
+        wrap.appendChild(div);
+      });
+
+      const bulletinList = document.getElementById('bulletinList');
+      document.getElementById('bulletinCount').textContent = state.kotakSuaraTerenkripsi.length;
+      bulletinList.innerHTML = '';
+      if (state.kotakSuaraTerenkripsi.length === 0) {
+        bulletinList.innerHTML = '<li class="saved-member-item"><span>Belum ada suara masuk pada sesi ini. Kirim suara untuk mendapatkan Receipt Hash.</span></li>';
+      } else {
+        state.kotakSuaraTerenkripsi.slice().reverse().forEach((b) => {
+          const li = document.createElement('li');
+          li.className = 'saved-member-item';
+          li.innerHTML = `<strong>${b.receipt_hash}</strong><span>Status: ${b.status} • Identitas Terpisah</span>`;
+          bulletinList.appendChild(li);
+        });
+      }
+    }
+
+    function renderAuditLogs() {
+      const logBox = document.getElementById('auditLogContainer');
+      logBox.innerHTML = state.auditLogs.slice().reverse().map((l) => `
+        <div class="audit-log-entry">
+          [${l.waktu}] <span class="audit-hash">[Hash:${l.hash}]</span> ${l.pesan}
+        </div>
+      `).join('');
+    }
+
+    // Tab Navigasi Modul
+    document.querySelectorAll('.gov-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.gov-tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.gov-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.getAttribute('data-panel')).classList.add('active');
+        if (btn.getAttribute('data-panel') === 'panel-audit') renderAuditLogs();
+      });
+    });
+
+    // Toggle Privacy Shield
+    document.getElementById('togglePrivacyBtn').addEventListener('click', () => {
+      state.privacyShield = !state.privacyShield;
+      catatAudit(`Privacy Shield ${state.privacyShield ? 'DIAKTIFKAN' : 'DINONAKTIFKAN'}`);
+      saveState();
+      renderHeaderPrivacy();
+      renderProposals();
+    });
+
+    // Aksi pada kartu usulan (USUL-01, USUL-02, USUL-03 semua bisa didukung berkali-kali)
+    document.getElementById('proposalsContainer').addEventListener('click', async (e) => {
+      const btn = e.target.closest('.btn-gov-action');
+      if (!btn) return;
+      const id = btn.getAttribute('data-id');
+      const action = btn.getAttribute('data-action');
+      const usulan = state.proposals.find((p) => p.id === id);
+      if (!usulan) return;
+
+      const fb = document.getElementById('crowdFeedbackBox');
+      fb.style.display = 'block';
+
+      if (action === 'support') {
+        usulan.dukungan += 1;
+        catatAudit(`Dukungan +1 pada ${id} (Total: ${usulan.dukungan}/${usulan.quorum})`);
+        fb.innerHTML = `✅ Dukungan ditambahkan & tersimpan pada <strong>${id}</strong> (${usulan.dukungan}/${usulan.quorum}).`;
+
+        if (usulan.dukungan >= usulan.quorum && usulan.status === 'Penggalangan Dukungan') {
+          usulan.status = 'DISAHKAN OTOMATIS (Lolos Quorum 50 Dukungan Publik)';
+          usulan.riwayat_revisi.push(`v2.0 - Mencapai Quorum ${usulan.quorum} dukungan -> Disahkan Otomatis`);
+          catatAudit(`AUTO-QUORUM TERCAPAI: ${id} disahkan otomatis!`);
+          fb.innerHTML = `🎉 <strong>QUORUM TERCAPAI!</strong> ${id} mencapai 50 dukungan dan otomatis disahkan.`;
+        }
+
+        saveState();
+        renderProposals();
+
+        await kirimKeFormspree({
+          modul: 'Dukungan Crowdsourcing GAMI',
+          id_usulan: id,
+          judul_usulan: usulan.judul,
+          total_dukungan_sekarang: `${usulan.dukungan}/${usulan.quorum}`,
+          status_usulan: usulan.status,
+          waktu: new Date().toLocaleString('id-ID')
+        });
+        return;
+      } else if (action === 'flag') {
+        usulan.jumlah_laporan += 1;
+        catatAudit(`Community flagging (${usulan.jumlah_laporan}/3) pada ${id}`);
+        fb.innerHTML = `🚩 Laporan komunitas dicatat pada ${id} (${usulan.jumlah_laporan}/3).`;
+      } else if (action === 'appeal') {
+        usulan.banding_diajukan = true;
+        usulan.riwayat_revisi.push('Banding publik diajukan untuk peninjauan ulang');
+        catatAudit(`Banding publik diajukan untuk ${id}`);
+        fb.innerHTML = `⚖️ Permohonan banding publik dicatat untuk <strong>${id}</strong>.`;
+      } else if (action === 'history') {
+        usulan.showRevisions = !usulan.showRevisions;
+        fb.style.display = 'none';
+      }
+
+      saveState();
+      renderProposals();
+    });
+
+    // Submit usulan baru
+    document.getElementById('proposalSubmitForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const judul = document.getElementById('usulJudul').value.trim();
+      const hukum = document.getElementById('usulHukum').value.trim();
+      const catatan = document.getElementById('usulCatatan').value.trim();
+      if (!judul) return;
+
+      const terdeteksiTppo = KATA_TERLARANG_TPPO.some((k) => judul.toLowerCase().includes(k));
+      const nextNum = String(state.proposals.length + 1).padStart(2, '0');
+      const newId = `USUL-${nextNum}`;
+      const statusAwal = 'Penggalangan Dukungan';
+      const alasan = terdeteksiTppo
+        ? 'Catatan: Terdeteksi kata kunci TPPO (tetap terbuka untuk dukungan simulasi)'
+        : null;
+
+      state.proposals.push({
+        id: newId,
+        judul,
+        dasar_hukum: hukum || 'UUD 1945 & UU No. 18/2017',
+        pelapor_pseudonim: state.userData.pseudonim,
+        pelapor_asli: `${state.userData.nama} (NIK: ${state.userData.nik})`,
+        dukungan: 1,
+        quorum: 50,
+        jumlah_laporan: 0,
+        status: statusAwal,
+        alasan_moderasi: alasan,
+        banding_diajukan: false,
+        showRevisions: false,
+        riwayat_revisi: [`v1.0 - Draf diajukan oleh ${state.userData.pseudonim} (Publik / Simpatisan)`]
+      });
+      catatAudit(`Usulan baru ${newId} diajukan (Status: ${statusAwal})`);
+      saveState();
+      renderProposals();
+
+      await kirimKeFormspree({
+        modul: 'Crowdsourcing Kebijakan GAMI (Usulan Baru)',
+        id_usulan: newId,
+        judul_usulan: judul,
+        dasar_hukum: hukum,
+        ringkasan: catatan,
+        status_sistem: statusAwal,
+        pseudonim: state.userData.pseudonim,
+        waktu: new Date().toLocaleString('id-ID')
+      });
+
+      const fb = document.getElementById('crowdFeedbackBox');
+      fb.style.display = 'block';
+      fb.innerHTML = `✅ Usulan <strong>${newId}</strong> tersimpan permanen & diterbitkan dengan identitas terlindungi (${state.userData.pseudonim}).`;
+
+      e.target.reset();
+      document.getElementById('usulHukum').value = 'UU No. 18/2017 & UUD 1945';
+    });
+
+    // Submit Petisi Solidaritas
+    document.getElementById('petisiSignForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const mode = document.getElementById('petisiAnonMode').value;
+      const pesan = document.getElementById('petisiPesan').value.trim();
+
+      state.petisi.jumlah_ttd += 1;
+      const label = mode === 'anon'
+        ? `PUB-ANON-${simpleHash(Date.now() + pesan).slice(0, 4)} (Identitas Dilindungi)`
+        : `${state.userData.nama} (Publik / Simpatisan)`;
+      state.petisi.penandatangan_publik.push(label);
+      catatAudit(`Petisi ditandatangani (Anonim=${mode === 'anon'}) | Total: ${state.petisi.jumlah_ttd}`);
+      saveState();
+      renderPetisi();
+
+      await kirimKeFormspree({
+        modul: 'Social Movement Petisi GAMI',
+        penandatangan: label,
+        pesan_solidaritas: pesan,
+        total_ttd: state.petisi.jumlah_ttd,
+        waktu: new Date().toLocaleString('id-ID')
+      });
+
+      const fb = document.getElementById('petisiFeedbackBox');
+      fb.style.display = 'block';
+      fb.innerHTML = `✅ Tanda tangan tercatat & tersimpan sebagai: <strong>${label}</strong>.`;
+      e.target.reset();
+    });
+
+    // Submit E-Vote
+    const visitorSessionId =
+      sessionStorage.getItem('gami_evote_session_id') ||
+      ('VOTER-' + simpleHash(Date.now() + '-' + Math.random()).slice(0, 8));
+    sessionStorage.setItem('gami_evote_session_id', visitorSessionId);
+
+    document.getElementById('evoteSubmitForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById('btnCastVote');
+      const fb = document.getElementById('evoteFeedbackBox');
+      const pilihan = document.getElementById('evoteChoice').value;
+      if (!state.evoteOpsi[pilihan]) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim Suara...';
+
+      const voterToken = simpleHash(visitorSessionId + '-' + Date.now() + '-' + Math.random()).slice(0, 10);
+      state.evoteOpsi[pilihan].suara += 1;
+      const receiptHash = 'GAMI-' + simpleHash(`${Date.now()}|${pilihan}|${voterToken}|${Math.random()}`).slice(0, 10);
+      state.kotakSuaraTerenkripsi.push({ receipt_hash: receiptHash, status: 'TERHITUNG SAH' });
+      catatAudit(`Surat suara terenkripsi masuk dari ${visitorSessionId} (Receipt: ${receiptHash})`);
+      saveState();
+      renderEvote();
+
+      await kirimKeFormspree({
+        jenis_submit: 'E-Vote Suara Migran GAMI',
+        sesi_pemilih: visitorSessionId,
+        token_suara: voterToken,
+        pilihan_prioritas: state.evoteOpsi[pilihan].nama,
+        receipt_hash: receiptHash,
+        waktu_vote: new Date().toLocaleString('id-ID')
+      });
+
+      fb.style.display = 'block';
+      fb.innerHTML = `✅ <strong>Suara Sah Terkirim & Tersimpan!</strong> Simpan Receipt Hash kamu: <strong>${receiptHash}</strong>`;
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Kirim Surat Suara Terenkripsi';
+    });
+
+    // Verifikasi Receipt Hash
+    document.getElementById('verifyReceiptBtn').addEventListener('click', () => {
+      const code = document.getElementById('verifyReceiptInput').value.trim().toUpperCase();
+      const resBox = document.getElementById('receiptVerifyResult');
+      resBox.style.display = 'block';
+
+      const found = state.kotakSuaraTerenkripsi.find((b) => b.receipt_hash === code);
+      if (found) {
+        resBox.innerHTML = `✅ <strong>Terverifikasi E2E-V:</strong> Hash <code>${code}</code> tercatat <strong>TERHITUNG SAH</strong> (Identitas Pemilih Terpisah).`;
+      } else {
+        resBox.innerHTML = `❌ Kode <code>${code || '-'}</code> tidak ditemukan di papan buletin.`;
+      }
+    });
+
+    // Inisialisasi awal
+    if (state.auditLogs.length === 0) {
+      catatAudit('Inisialisasi Portal Partisipasi Digital Partai GAMI (Peran: Publik / Simpatisan).');
+    }
+    renderHeaderPrivacy();
+    renderProposals();
+    renderPetisi();
+    renderEvote();
+  </script>
+
+</body>
+</html>

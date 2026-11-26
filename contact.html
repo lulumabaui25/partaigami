@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Social Media | PARTAI GAMI — Garda Migran Indonesia</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Marquee Atas -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>KONTAK & MEDIA SOSIAL RESMI PARTAI GAMI</span><span class="dot">●</span>
+      <span>“SUARA MIGRAN SUARA KEADILAN”</span><span class="dot">●</span>
+      <span>BERANGKAT AMAN, PULANG SEJAHTERA</span><span class="dot">●</span>
+      <span>#GAMIJAGAKAMUDIMANAPUN</span><span class="dot">●</span>
+      <span>KONTAK & MEDIA SOSIAL RESMI PARTAI GAMI</span><span class="dot">●</span>
+      <span>“SUARA MIGRAN SUARA KEADILAN”</span><span class="dot">●</span>
+      <span>BERANGKAT AMAN, PULANG SEJAHTERA</span><span class="dot">●</span>
+      <span>#GAMIJAGAKAMUDIMANAPUN</span><span class="dot">●</span>
+    </div>
+  </div>
+
+  <!-- Navigasi -->
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand">
+      <img src="logo.jpg" alt="Logo Partai GAMI">
+      <div class="brand-text">
+        <strong>PARTAI GAMI</strong>
+        <small>Garda Migran Indonesia</small>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="leadership.html">Leadership & Membership</a></li>
+      <li><a href="agenda.html">Political Agenda</a></li>
+      <li><a href="participation.html">Digital Participation</a></li>
+      <li><a href="news.html">News & Activities</a></li>
+      <li><a href="contact.html" class="active">Contact & Social Media</a></li>
+    </ul>
+  </nav>
+
+  <!-- Banner Halaman -->
+  <section class="about-hero-strip">
+    <div class="about-banner-box">
+      <span class="pill-dark">CONTACT & SOCIAL MEDIA • IG & X</span>
+      <h1>Kontak & <span>Media Sosial</span></h1>
+      <p>Tautan akun Instagram dan X resmi project Partai GAMI serta kanal pengiriman pesan langsung kepada tim.</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Bagian 1: Tautan Instagram & X -->
+    <div class="sec-head">
+      <span class="sec-badge">Kanal Resmi Project</span>
+      <h2 class="sec-title">Instagram & <span>X</span></h2>
+    </div>
+
+    <div class="social-links-grid">
+
+      <article class="social-channel-card">
+        <div>
+          <span class="agenda-code">INSTAGRAM</span>
+          <h3>Instagram Resmi</h3>
+          <div class="social-handle-text">@partaigami</div>
+          <p style="margin-top: 0.45rem;">Publikasi poster kampanye, infografis hak pekerja migran, dan dokumentasi kegiatan project.</p>
+        </div>
+        <div class="social-card-actions">
+          <a href="https://instagram.com/partaigami" target="_blank" rel="noopener noreferrer" class="btn-social-open">Buka Instagram ↗</a>
+          <button type="button" class="btn-gov-action btn-copy-handle" data-copy="@partaigami">Salin Handle</button>
+        </div>
+      </article>
+
+      <article class="social-channel-card">
+        <div>
+          <span class="agenda-code">X / TWITTER</span>
+          <h3>X Resmi</h3>
+          <div class="social-handle-text">@partaigami</div>
+          <p style="margin-top: 0.45rem;">Utas kajian kebijakan, pembaruan isu pelindungan migran, dan kampanye <strong>#GAMIJagaKamuDiManaPun</strong>.</p>
+        </div>
+        <div class="social-card-actions">
+          <a href="https://x.com/partaigami" target="_blank" rel="noopener noreferrer" class="btn-social-open">Buka X ↗</a>
+          <button type="button" class="btn-gov-action btn-copy-handle" data-copy="@partaigami">Salin Handle</button>
+        </div>
+      </article>
+
+    </div>
+
+    <div id="copyFeedbackBox" class="kta-status-msg" style="margin-bottom: 2rem;"></div>
+
+    <div class="hazard-stripe"></div>
+
+    <!-- Bagian 2: Formulir Kontak Langsung -->
+    <div class="sec-head">
+      <span class="sec-badge">Hubungi Tim Project</span>
+      <h2 class="sec-title">Kirim <span>Pesan Kontak</span></h2>
+    </div>
+
+    <div class="membership-wrap">
+      <div class="form-box">
+        <h3>Formulir Kontak &amp; Pertanyaan</h3>
+        <p class="form-sub">Kirimkan pesan, saran, atau pertanyaan seputar project Partai GAMI. Data otomatis terkirim ke Formspree.</p>
+
+        <form id="gamiContactForm" action="https://formspree.io/f/mbgobyan" method="POST">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="kontakNama">Nama Lengkap *</label>
+              <input type="text" id="kontakNama" name="nama_pengirim" placeholder="Masukkan nama kamu" required>
+            </div>
+
+            <div class="form-group">
+              <label for="kontakNim">NIM *</label>
+              <input type="text" id="kontakNim" name="nim_pengirim" placeholder="Contoh: 072511233001" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="kontakSubjek">Subjek Pesan *</label>
+            <input type="text" id="kontakSubjek" name="subjek_pesan" placeholder="Contoh: Pertanyaan Project / Kolaborasi / Masukan" required>
+          </div>
+
+          <div class="form-group">
+            <label for="kontakPesan">Isi Pesan *</label>
+            <textarea id="kontakPesan" name="isi_pesan" rows="4" placeholder="Tuliskan pesan kamu di sini..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit-gami">Kirim Pesan</button>
+        </form>
+      </div>
+
+      <aside class="kta-preview-panel">
+        <span class="pill-red">INFORMASI KANAL</span>
+        <h3 style="font-family: 'Archivo Black', sans-serif; margin-top: 0.7rem; font-size: 1.25rem;">JEJAK KONTAK GAMI</h3>
+        <p style="font-size: 0.85rem; color: #d1d5db; margin-top: 0.25rem;">Slogan: “Suara Migran Suara Keadilan” • Tagar: #GAMIJagaKamuDiManaPun</p>
+
+        <div id="contactSuccessBox" class="kta-status-msg" style="margin-top: 1rem;"></div>
+
+        <div class="saved-members-box" style="margin-top: 1.2rem;">
+          <div class="saved-members-top">
+            <h4>Pesan Terkirim Sesi Ini (<span id="sentContactCount">0</span>)</h4>
+          </div>
+          <ul id="sentContactList" class="saved-member-list">
+            <li class="saved-member-item"><span>Belum ada pesan dikirim pada sesi ini.</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="gami-footer">
+    <p><strong>PARTAI GAMI (Garda Migran Indonesia)</strong> — “Suara Migran Suara Keadilan”</p>
+    <p class="sub-foot">Berangkat Aman, Pulang Sejahtera • #GAMIJagaKamuDiManaPun • @partaigami</p>
+  </footer>
+
+  <script>
+    const FORMSPREE_URL = 'https://formspree.io/f/mbgobyan';
+
+    const copyFeedback = document.getElementById('copyFeedbackBox');
+    document.querySelectorAll('.btn-copy-handle').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const textToCopy = btn.getAttribute('data-copy') || '';
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+        } catch (_) {}
+        copyFeedback.style.display = 'block';
+        copyFeedback.innerHTML = `✅ Tersalin ke clipboard: <strong>${textToCopy}</strong>`;
+      });
+    });
+
+    const contactForm = document.getElementById('gamiContactForm');
+    const contactSuccessBox = document.getElementById('contactSuccessBox');
+    const sentContactList = document.getElementById('sentContactList');
+    const sentContactCount = document.getElementById('sentContactCount');
+    let sentMessages = [];
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = contactForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim Pesan...';
+
+      const payload = {
+        jenis_submit: 'Kontak & Social Media GAMI',
+        nama_pengirim: document.getElementById('kontakNama').value.trim(),
+        nim_pengirim: document.getElementById('kontakNim').value.trim(),
+        subjek_pesan: document.getElementById('kontakSubjek').value.trim(),
+        isi_pesan: document.getElementById('kontakPesan').value.trim(),
+        waktu_kirim: new Date().toLocaleString('id-ID')
+      };
+
+      try {
+        const res = await fetch(FORMSPREE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) throw new Error('Gagal kirim');
+
+        sentMessages.push(payload);
+        sentContactCount.textContent = sentMessages.length;
+        sentContactList.innerHTML = '';
+        sentMessages.slice().reverse().forEach((m) => {
+          const li = document.createElement('li');
+          li.className = 'saved-member-item';
+          li.innerHTML = `
+            <strong>${m.subjek_pesan}</strong>
+            <span>Dari: ${m.nama_pengirim} (NIM: ${m.nim_pengirim})</span>
+            <span>${m.isi_pesan}</span>
+          `;
+          sentContactList.appendChild(li);
+        });
+
+        contactSuccessBox.style.display = 'block';
+        contactSuccessBox.innerHTML = `✅ Pesan dari <strong>${payload.nama_pengirim}</strong> (NIM: <u>${payload.nim_pengirim}</u>) berhasil terkirim ke Formspree!`;
+        contactForm.reset();
+      } catch (err) {
+        contactSuccessBox.style.display = 'block';
+        contactSuccessBox.innerHTML = '⚠️ Gagal mengirim pesan. Cek koneksi internet lalu coba lagi.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim Pesan';
+      }
+    });
+  </script>
+
+</body>
+</html>
